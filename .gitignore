@@ -1,0 +1,5 @@
+# Written by the signing step, and published only on the branch "signed".
+/MANIFEST.json
+/MANIFEST.json.sig
+/INDEX.md
+.DS_Store

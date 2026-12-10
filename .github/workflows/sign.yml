@@ -1,0 +1,65 @@
+# After every change to main: prove every theorem in the library again, write
+# the manifest of what was proved, sign it, and publish the signed copy on the
+# branch "signed". If anything is not proved, nothing is signed.
+#
+# The signing key is a secret of the "signing" environment, which only runs
+# started from main can use.
+name: sign
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sign
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    name: sign
+    runs-on: ubuntu-latest
+    environment: signing
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the pinned checker
+        run: python -m pip install --quiet tools/remez-*.whl
+
+      - name: Prove everything, write the manifest, sign it
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          umask 077
+          key="$RUNNER_TEMP/signing-key"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$SIGNING_KEY" > "$key"
+          remez library manifest . --name masorah --commit "$(git rev-parse HEAD)" --sign "$key"
+
+      - name: Confirm the signature against the published key
+        run: ssh-keygen -Y verify -f SIGNERS -I masorah -n remez-library -s MANIFEST.json.sig < MANIFEST.json
+
+      - name: Publish the signed copy
+        run: |
+          git config user.name "masorah"
+          git config user.email "masorah@users.noreply.github.com"
+          git add --force MANIFEST.json MANIFEST.json.sig INDEX.md
+          tree="$(git write-tree)"
+          main="$(git rev-parse HEAD)"
+          if git rev-parse --verify --quiet origin/signed > /dev/null; then
+            commit="$(git commit-tree "$tree" -p origin/signed -p "$main" -m "Sign the library at ${main:0:12}")"
+          else
+            commit="$(git commit-tree "$tree" -p "$main" -m "Sign the library at ${main:0:12}")"
+          fi
+          git push origin "$commit:refs/heads/signed"

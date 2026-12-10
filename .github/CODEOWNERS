@@ -1,0 +1,6 @@
+# Everything in this repository needs the owner's review before it changes...
+*            @timhwang
+
+# ...except new entries. A pull request that only adds an entry to theorems/
+# needs no review: it merges by itself once the automated check is clean.
+/theorems/
