@@ -1,8 +1,8 @@
 {
  "library": "masorah",
  "format": 1,
- "commit": "bdb099f0fd541be06fe30b43f6d484098d02ce8f",
- "generated": "2026-12-10T21:01:14Z",
+ "commit": "2d356dd54adebf2add6e96a0c3cb12e17b16a4bc",
+ "generated": "2026-12-10T21:02:49Z",
  "checked_by": {
   "remez": "0.6.0",
   "kernel": "3"
@@ -42,8 +42,8 @@
    }
   ]
  },
- "entries": 1,
- "theorems": 1,
+ "entries": 2,
+ "theorems": 2,
  "contents": [
   {
    "number": 1,
@@ -66,6 +66,38 @@
      "proof": "split(witness([5, 1, 3, 4, 2], decide), witness([2, 1, 3, 4, 5], decide))",
      "proved": true,
      "rests_on": [],
+     "cites": []
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "id": "0002",
+   "file": "theorems/0002-whole-and-dead-share-their-letters.kab",
+   "sha256": "2e075f19e2d26cc3cac6ab7ea472418dfcb209179e629f7cdb4bb4854338c466",
+   "title": "Whole and dead share their letters",
+   "passage": "Genesis 17:1-8",
+   "exegesis": {
+    "file": "theorems/0002-whole-and-dead-share-their-letters.md",
+    "sha256": "03514e3b156944666d213e450eec3c144f04ae38f0e8e5893ffc588556826b63",
+    "checked": false
+   },
+   "imports": [],
+   "theorems": [
+    {
+     "name": "whole_and_dead_share_their_letters",
+     "statement": "permutation(תמים, מתים) and occurs(מתים, torah(\"Exodus 12:33\"))",
+     "statement_sha256": "fc4602123a1663f97f1e3b981dada228edcb189b421965e4c88b9e814eeac5d5",
+     "proof": "split(witness([2, 1, 3, 4], decide), witness(12, decide))",
+     "proved": true,
+     "rests_on": [
+      {
+       "kind": "text",
+       "name": "Exodus",
+       "value": "UXLC 2.6, build 27.7, sha256 e52706c38b5a2dd3ccc026e50b9284001797be91cbc1710ca930d48480b4a19d",
+       "stated": null
+      }
+     ],
      "cites": []
     }
    ]
