@@ -36,15 +36,14 @@ latest. The copy is kept in `~/.remez/libraries/masorah`.
 After that, your own theorem files can build on any entry:
 
 ```
-import "masorah/0001-israel-rearranged-a-head-to-me-and-song-of-god"
+import "masorah/0001-israel-rearranged" as israel
 
-theorem israel_holds_a_song :
-    permutation(ישראל, "שיר אל")
-by part(israel_rearranged_a_head_to_me_and_song_of_god.israel_rearranged_a_head_to_me_and_song_of_god, 2)
+theorem israel_holds_a_song : permutation(ישראל, "שיר אל")
+by part(israel.israel_rearranged_a_head_to_me_and_song_of_god, 2)
 ```
 
-An entry is cited by its label with underscores, or by a shorter name you give
-it: `import "masorah/0001-…" as israel`, then `israel.theorem_name`. When you
+An entry is cited by the name you give it after `as`. Without `as`, it is cited
+by its label with underscores: `israel_rearranged.theorem_name`. When you
 check your file, the kernel proves the imported entry again on your machine. The
 signature tells you the copy is the library's; the kernel tells you it is true.
 
