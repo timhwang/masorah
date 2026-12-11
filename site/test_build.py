@@ -222,8 +222,9 @@ class Pages(unittest.TestCase):
         self.assertNotIn("Checked in by", (self.out / "0005-second.html").read_text(encoding="utf-8"))
         # the front page links the checker and the library's own repository
         front = (self.out / "index.html").read_text(encoding="utf-8")
-        self.assertIn('With <a href="https://github.com/timhwang/remez">remez</a> installed, download the '
+        self.assertIn('Install <a href="https://github.com/timhwang/remez">remez</a>, download the '
                       '<a href="https://github.com/someone/library">signed library</a>, verify it', front)
+        self.assertIn('<pre dir="ltr"><code>pip install remez\nremez library sync\n', front)
         self.assertNotIn("the signature says", front)
 
     def test_with_no_record_the_attribution_goes_in_the_librarys_section(self):
@@ -295,7 +296,8 @@ class Pages(unittest.TestCase):
         # the one thing the foot of the page says: who may add to the library
         foot = page[page.index("<footer"):page.index("</footer>")]
         self.assertIn("Theorems are added only by its collaborators", foot)
-        self.assertIn('<a href="https://github.com/someone/library">the repository</a>', foot)
+        self.assertIn('<a href="https://github.com/someone/library">the repository</a>.</p>', foot)
+        self.assertNotIn("no one else", foot)
         self.assertNotIn("MANIFEST", page)
         self.assertNotIn("<nav>", page)
         self.assertIn('data-order="00.0032.0023"', page)

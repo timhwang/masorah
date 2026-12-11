@@ -651,14 +651,14 @@ def index_page(entries: list[dict], manifest: dict, repository: str = "") -> str
 </ol>
 <section class="use">
 <h2>Use it</h2>
-<p>With <a href="{REMEZ}">remez</a> installed, download the {signed}, verify it, and build on any entry by citing it:</p>
-<pre dir="ltr"><code>remez library sync
+<p>Install <a href="{REMEZ}">remez</a>, download the {signed}, verify it, and build on any entry by citing it:</p>
+<pre dir="ltr"><code>pip install remez
+remez library sync
 remez library list --search <bdi lang="he">ישראל</bdi></code></pre>
 </section>
 <footer class="foot">
 <p>Anyone can read and cite the library. Theorems are added only by its collaborators: pull requests are open to
-people who have been added to {f'<a href="https://github.com/{html.escape(repository)}">the repository</a>' if repository else "the repository"},
-and to no one else.</p>
+people who have been added to {f'<a href="https://github.com/{html.escape(repository)}">the repository</a>' if repository else "the repository"}.</p>
 </footer>
 </main>
 {_SCRIPT}"""
