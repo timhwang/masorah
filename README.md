@@ -86,6 +86,12 @@ nothing is merged.
 - **Every theorem proved.** The kernel must prove each theorem in the file.
 - **Nothing else touched.** A submission cannot change or remove an existing
   entry, or change anything outside `theorems/`.
+- **Nothing the library already holds.** A theorem is refused if every part
+  of it (the parts are what `and` joins) is already proved in entries here,
+  whatever its name, title or proof. One that adds a new part is welcome. One
+  that restates an entry, or only gathers what several entries prove, is not:
+  cite those entries instead. The check compares statements as written, so the
+  same idea put another way is not caught.
 - **Imports stay inside the library.** An entry may cite other entries, and
   only those.
 

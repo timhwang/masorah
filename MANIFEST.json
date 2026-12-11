@@ -1,10 +1,10 @@
 {
  "library": "masorah",
  "format": 1,
- "commit": "88d0db6a46492a05328c2e1c49c4103feedf1087",
- "generated": "2026-12-11T19:27:54Z",
+ "commit": "21096cd57e8d1cf2fc5466ffe6a132dc360a05bd",
+ "generated": "2026-12-11T19:36:06Z",
  "checked_by": {
-  "remez": "0.6.1",
+  "remez": "0.6.3",
   "kernel": "3"
  },
  "text": {
