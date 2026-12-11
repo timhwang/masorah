@@ -39,6 +39,9 @@ ABOUT = "A shared library of proved theorems about the letters of the Torah"
 #: Where the checker lives.
 REMEZ = "https://github.com/timhwang/remez"
 
+#: Whom to ask about becoming a collaborator: the name shown, and where it leads.
+CONTACT = ("@timhwang", "https://x.com/timhwang")
+
 
 class BuildError(Exception):
     pass
@@ -473,6 +476,9 @@ def _shell(title: str, body: str, description: str) -> str:
 <meta name="description" content="{html.escape(description, quote=True)}">
 {_preview(title, description)}
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <header class="bar">
@@ -658,7 +664,8 @@ remez library list --search <bdi lang="he">ישראל</bdi></code></pre>
 </section>
 <footer class="foot">
 <p>Anyone can read and cite the library. Theorems are added only by its collaborators: pull requests are open to
-people who have been added to {f'<a href="https://github.com/{html.escape(repository)}">the repository</a>' if repository else "the repository"}.</p>
+people who have been added to {f'<a href="https://github.com/{html.escape(repository)}">the repository</a>' if repository else "the repository"}.
+To become a collaborator, send a direct message to <a href="{CONTACT[1]}">{CONTACT[0]}</a> on Twitter.</p>
 </footer>
 </main>
 {_SCRIPT}"""
@@ -699,9 +706,9 @@ def build(root: pathlib.Path, out: pathlib.Path, manifest_path: pathlib.Path | N
     (out / "index.html").write_text(index_page(entries, manifest, repository), encoding="utf-8")
     written.append("index.html")
     shutil.copyfile(pathlib.Path(__file__).parent / "style.css", out / "style.css")
-    card = pathlib.Path(__file__).parent / "social-card.png"
-    if card.is_file():
-        shutil.copyfile(card, out / "social-card.png")
+    for picture in ("social-card.png", "favicon.ico", "favicon.png", "apple-touch-icon.png"):
+        if (pathlib.Path(__file__).parent / picture).is_file():
+            shutil.copyfile(pathlib.Path(__file__).parent / picture, out / picture)
     (out / ".nojekyll").write_text("", encoding="utf-8")
     return written
 

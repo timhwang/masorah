@@ -54,7 +54,8 @@ signature tells you the copy is the library's; the kernel tells you it is true.
 
 **Only collaborators can contribute.** The repository is public to read, but
 pull requests can be opened only by people who have been added to it as
-collaborators. To become one, ask the owner.
+collaborators. To become one, send a direct message to
+[@timhwang](https://x.com/timhwang) on Twitter.
 
 ```bash
 remez submit my-theorems.kab --title "What it shows" --passage "Genesis 32:23-33"
@@ -176,7 +177,9 @@ is treated as untrusted text: it is escaped, and only plain Markdown (headings,
 paragraphs, lists, tables, quotations, code, bold, italic, links) is given any
 meaning.
 
-A link to any page previews with the library's card,
+The site's icon is the star at the centre of the Leningrad Codex's carpet page,
+cut from the same picture as the card. A link to any page previews with the
+library's card,
 [site/social-card.png](site/social-card.png). The card's address is taken from
 the address given to the builder with `--address`, which the `site` workflow
 sets to `https://masorah.dev`.

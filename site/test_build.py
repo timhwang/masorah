@@ -156,6 +156,9 @@ class Pages(unittest.TestCase):
         self.assertFalse((self.out / "theorems/0009-not-listed.kab").exists())  # not in the manifest, not published
         # a link to any page previews with the library's card, at the address the site is served from
         self.assertTrue((self.out / "social-card.png").is_file())
+        for icon in ("favicon.ico", "favicon.png", "apple-touch-icon.png"):
+            self.assertTrue((self.out / icon).is_file(), icon)
+        self.assertIn('<link rel="icon" href="favicon.ico"', (self.out / "0001-israel-rearranged.html").read_text(encoding="utf-8"))
         for name in ("index.html", "0001-israel-rearranged.html"):
             page = (self.out / name).read_text(encoding="utf-8")
             self.assertIn('<meta property="og:image" content="https://someone.github.io/library/social-card.png">', page)
@@ -296,8 +299,10 @@ class Pages(unittest.TestCase):
         # the one thing the foot of the page says: who may add to the library
         foot = page[page.index("<footer"):page.index("</footer>")]
         self.assertIn("Theorems are added only by its collaborators", foot)
-        self.assertIn('<a href="https://github.com/someone/library">the repository</a>.</p>', foot)
+        self.assertIn('<a href="https://github.com/someone/library">the repository</a>.', foot)
         self.assertNotIn("no one else", foot)
+        self.assertIn('To become a collaborator, send a direct message to <a href="https://x.com/timhwang">@timhwang</a> '
+                      'on Twitter.', foot)
         self.assertNotIn("MANIFEST", page)
         self.assertNotIn("<nav>", page)
         self.assertIn('data-order="00.0032.0023"', page)

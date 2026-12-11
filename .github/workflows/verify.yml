@@ -29,13 +29,14 @@ jobs:
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
       - name: Fetch the library as it is on main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
           path: trusted
+          persist-credentials: false   # nothing after this step holds a token until the comment is written
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -50,7 +51,6 @@ jobs:
           base="$(git merge-base origin/main pr/head)"
           git worktree add --quiet --detach ../base "$base"
           git worktree add --quiet --detach ../head pr/head
-          git config --unset-all http.https://github.com/.extraheader || true
 
       - name: Check the submission
         run: |
