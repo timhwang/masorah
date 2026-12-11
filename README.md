@@ -19,10 +19,12 @@ keeps to the same idea: results are handed on only with the count checked.
 | **[drash](https://github.com/timhwang/drash)** | Proposes theorems with an AI model and writes an exegesis of what is proved | Produces entries worth submitting |
 | **masorah** | Keeps what has been proved, numbered, signed and citable | The common shelf |
 
+Remez and drash are both on PyPI: `pip install remez` and `pip install drash`.
+
 ## Use it
 
-You need remez installed. Anyone can read the library and cite it. Adding to
-it is for collaborators only: see [Contribute](#contribute).
+You need remez (`pip install remez`). Anyone can read the library and cite it.
+Adding to it is for collaborators only: see [Contribute](#contribute).
 
 ```bash
 remez library sync                      # download the signed library and verify it
@@ -192,7 +194,8 @@ the rule in [.github/CODEOWNERS](.github/CODEOWNERS), and the check refuses it
 as a submission besides. You make such changes yourself, directly on `main`.
 
 **Adding a contributor.** Add them as a collaborator with write access
-(Settings, Collaborators). They also need remez, to check and submit.
+(Settings, Collaborators). They also need remez (`pip install remez`), to check
+and submit.
 
 **Upgrading the checker.** The check installs the copy of remez in
 [tools/](tools/), so every entry is judged by one known version. To upgrade,
