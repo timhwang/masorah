@@ -621,6 +621,11 @@ def index_page(entries: list[dict], manifest: dict, repository: str = "") -> str
 <pre dir="ltr"><code>remez library sync
 remez library list --search <bdi lang="he">ישראל</bdi></code></pre>
 </section>
+<footer class="foot">
+<p>Anyone can read and cite the library. Theorems are added only by its collaborators: pull requests are open to
+people who have been added to {f'<a href="https://github.com/{html.escape(repository)}">the repository</a>' if repository else "the repository"},
+and to no one else.</p>
+</footer>
 </main>
 {_SCRIPT}"""
     return _shell(f"{name}: proved theorems about the letters of the Torah", page, ABOUT)
