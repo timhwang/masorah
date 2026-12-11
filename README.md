@@ -216,6 +216,14 @@ for creating pull requests is "collaborators only" (Settings, General, Pull
 Requests). Anyone else can read, fork and cite, and cannot propose a change
 here. A collaborator is someone you have added under Settings, Collaborators.
 
+**The check and GitHub's policy on it.** The `verify` workflow runs on
+`pull_request_target`, so that the steps that judge a submission always come
+from `main` and never from the submission. GitHub blocks that event on public
+repositories unless a policy allows it. This repository has one (Settings,
+Actions, Policies): "Allow the submission check to run on pull requests", which
+permits that event for `verify.yml` alone. If the check ever fails to start,
+look there first.
+
 **What a contributor could still do.** Someone with write access who set out
 to cause trouble could get an unproved file onto `main` by forging the check's
 result. They could not get it signed: signing proves everything again and stops
