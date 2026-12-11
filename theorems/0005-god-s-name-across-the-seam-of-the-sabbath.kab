@@ -1,0 +1,7 @@
+-- Title: God's name across the seam of the Sabbath
+-- Passage: Genesis
+-- Proposed by an AI model; proved by the prover of remez.
+-- The first letters of the four words יום הששי ויכלו השמים ('the sixth day. And the heavens were finished') spell יהוה. This is the four-letter proper name of God, the Tetragrammaton, which is written but not pronounced. The words run across the break between the end of the sixth day and the start of the Sabbath passage.
+
+theorem god_s_name_across_the_seam_of_the_sabbath : initials("יום הששי ויכלו השמים") = יהוה
+by decide
