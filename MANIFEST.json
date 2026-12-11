@@ -1,8 +1,8 @@
 {
  "library": "masorah",
  "format": 1,
- "commit": "1d7d86c214e55328b7428ed0821220be2d4cf486",
- "generated": "2026-12-11T15:25:29Z",
+ "commit": "823c658ee459e9646022a5a1c01cabc2127f2c03",
+ "generated": "2026-12-11T15:26:11Z",
  "checked_by": {
   "remez": "0.6.0",
   "kernel": "3"
@@ -42,8 +42,8 @@
    }
   ]
  },
- "entries": 3,
- "theorems": 3,
+ "entries": 4,
+ "theorems": 4,
  "contents": [
   {
    "number": 1,
@@ -121,6 +121,38 @@
      "statement": "permutation(word(torah(\"Genesis 32:29\"), 11), תירש) and occurs(ותירש, torah(\"Genesis 27:28\"))",
      "statement_sha256": "f54be44adc056516a4ce8ef6b095ee9c2b86e06242dfdffae7c871166d9ec417",
      "proof": "split(witness([4, 3, 2, 1], decide), witness(10, decide))",
+     "proved": true,
+     "rests_on": [
+      {
+       "kind": "text",
+       "name": "Genesis",
+       "value": "UXLC 2.6, build 27.7, sha256 52dce098712290059960dc43e0bc6aed54674b84ea2402e4d006b8e3409c1ef8",
+       "stated": null
+      }
+     ],
+     "cites": []
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "id": "0006",
+   "file": "theorems/0006-the-old-name-stands-at-the-exact-center-of-the-speech.kab",
+   "sha256": "7ddf07d5edd089ec135b5f8d6eedaf001fe7b2a01e2be3114b325ee98eb968e2",
+   "title": "The old name stands at the exact center of the speech",
+   "passage": "Genesis 17:1-8",
+   "exegesis": {
+    "file": "theorems/0006-the-old-name-stands-at-the-exact-center-of-the-speech.md",
+    "sha256": "06c320c066225b21a8f541c6fe3d0ca17c3fb76a35f27df94daabd297f52384f",
+    "checked": false
+   },
+   "imports": [],
+   "theorems": [
+    {
+     "name": "the_old_name_stands_at_the_exact_center_of_the_speech",
+     "statement": "word_count(torah(\"Genesis 17:1-8\")) = 99 and word(torah(\"Genesis 17:1-8\"), 50) = אברם and word(torah(\"Genesis 17:1-8\"), 53) = אברהם and word(torah(\"Genesis 17:5\"), 6) = אברם",
+     "statement_sha256": "8987fe213c399494ec7d94edbbdbfd6fc14ef5b773c0d0781284f48145019d60",
+     "proof": "decide",
      "proved": true,
      "rests_on": [
       {
