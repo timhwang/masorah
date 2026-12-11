@@ -1,6 +1,6 @@
 # masorah: index
 
-2 entries, 2 theorems. Every theorem listed here was proved by the kernel of remez (kernel 3, remez 0.6.0). This page is written by the library's automated check; [MANIFEST.json](MANIFEST.json) holds the same in full and is what the signature covers.
+3 entries, 3 theorems. Every theorem listed here was proved by the kernel of remez (kernel 3, remez 0.6.0). This page is written by the library's automated check; [MANIFEST.json](MANIFEST.json) holds the same in full and is what the signature covers.
 
 ## 0001. Israel rearranged
 
@@ -17,3 +17,11 @@
 - `whole_and_dead_share_their_letters`: `permutation(תמים, מתים) and occurs(מתים, torah("Exodus 12:33"))`
 
 [theorem file](theorems/0002-whole-and-dead-share-their-letters.kab), [exegesis](theorems/0002-whole-and-dead-share-their-letters.md). To cite it: `import "masorah/0002-whole-and-dead-share-their-letters"`
+
+## 0005. 'You have striven' and the wine of the stolen blessing
+
+*Genesis 32:29*
+
+- `you_have_striven_and_the_wine_of_the_stolen_blessing`: `permutation(word(torah("Genesis 32:29"), 11), תירש) and occurs(ותירש, torah("Genesis 27:28"))`
+
+[theorem file](theorems/0005-you-have-striven-and-the-wine-of-the-stolen-blessing.kab), [exegesis](theorems/0005-you-have-striven-and-the-wine-of-the-stolen-blessing.md). To cite it: `import "masorah/0005-you-have-striven-and-the-wine-of-the-stolen-blessing"`

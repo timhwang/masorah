@@ -1,8 +1,8 @@
 {
  "library": "masorah",
  "format": 1,
- "commit": "b2bbcb74776d181924bd0c737f0085f43869ac98",
- "generated": "2026-12-11T15:07:55Z",
+ "commit": "1d7d86c214e55328b7428ed0821220be2d4cf486",
+ "generated": "2026-12-11T15:25:29Z",
  "checked_by": {
   "remez": "0.6.0",
   "kernel": "3"
@@ -42,8 +42,8 @@
    }
   ]
  },
- "entries": 2,
- "theorems": 2,
+ "entries": 3,
+ "theorems": 3,
  "contents": [
   {
    "number": 1,
@@ -95,6 +95,38 @@
        "kind": "text",
        "name": "Exodus",
        "value": "UXLC 2.6, build 27.7, sha256 e52706c38b5a2dd3ccc026e50b9284001797be91cbc1710ca930d48480b4a19d",
+       "stated": null
+      }
+     ],
+     "cites": []
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "id": "0005",
+   "file": "theorems/0005-you-have-striven-and-the-wine-of-the-stolen-blessing.kab",
+   "sha256": "ea825d6569904e91eea4e436eaa5bc5f1445c2c4b5f29edee6a6fcad80740132",
+   "title": "'You have striven' and the wine of the stolen blessing",
+   "passage": "Genesis 32:29",
+   "exegesis": {
+    "file": "theorems/0005-you-have-striven-and-the-wine-of-the-stolen-blessing.md",
+    "sha256": "49348953f3441cf38504c74fe6e62e15b91e9962b14d7a477564127b2d430e2e",
+    "checked": false
+   },
+   "imports": [],
+   "theorems": [
+    {
+     "name": "you_have_striven_and_the_wine_of_the_stolen_blessing",
+     "statement": "permutation(word(torah(\"Genesis 32:29\"), 11), תירש) and occurs(ותירש, torah(\"Genesis 27:28\"))",
+     "statement_sha256": "f54be44adc056516a4ce8ef6b095ee9c2b86e06242dfdffae7c871166d9ec417",
+     "proof": "split(witness([4, 3, 2, 1], decide), witness(10, decide))",
+     "proved": true,
+     "rests_on": [
+      {
+       "kind": "text",
+       "name": "Genesis",
+       "value": "UXLC 2.6, build 27.7, sha256 52dce098712290059960dc43e0bc6aed54674b84ea2402e4d006b8e3409c1ef8",
        "stated": null
       }
      ],
