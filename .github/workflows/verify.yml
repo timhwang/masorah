@@ -55,7 +55,7 @@ jobs:
       - name: Check the submission
         run: |
           set -o pipefail
-          remez library check-submission --base base --head head --number "$NUMBER" 2>&1 | tee report.txt
+          remez library check-submission --base base --head head 2>&1 | tee report.txt
 
       - name: Write what was found on the pull request
         if: always()

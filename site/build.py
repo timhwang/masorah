@@ -277,15 +277,22 @@ def _day(stamp: str | None) -> str:
     return f"{when.day} {when.strftime('%b %Y')}"
 
 
-def added(root: pathlib.Path, file: str) -> str | None:
-    """When a file first entered the repository, from git. None if that cannot be told."""
+def added(root: pathlib.Path, file: str) -> tuple[str | None, str | None]:
+    """When a file first entered the repository and in which commit, from git: (time, commit).
+
+    A file that was later renamed is followed back to where it first appeared. (None, None) if git
+    cannot tell.
+    """
     try:
-        found = subprocess.run(["git", "-C", str(root), "log", "--diff-filter=A", "--format=%aI", "--", file],
-                               capture_output=True, text=True, timeout=30)
+        found = subprocess.run(["git", "-C", str(root), "log", "--follow", "--diff-filter=A", "--format=%aI %H",
+                                "--", file], capture_output=True, text=True, timeout=30)
     except (OSError, subprocess.SubprocessError):
-        return None
-    stamps = found.stdout.split()
-    return stamps[-1] if found.returncode == 0 and stamps else None
+        return None, None
+    lines = found.stdout.strip().splitlines()
+    if found.returncode != 0 or not lines:
+        return None, None
+    stamp, _, commit = lines[-1].partition(" ")
+    return stamp, commit or None
 
 
 def repository_of(root: pathlib.Path) -> str:
@@ -302,23 +309,27 @@ def repository_of(root: pathlib.Path) -> str:
     return found.group(1) if found else ""
 
 
-def contributor(repository: str, number: int) -> str | None:
+def contributor(repository: str, commit: str | None) -> str | None:
     """The GitHub name of whoever submitted an entry, or None if that cannot be told.
 
-    An entry's number is the number of the pull request that added it, so GitHub is asked who opened
-    that pull request. This needs the gh command and access to the repository; without them the site
-    is built with no attribution. The name in the git history is not used: it is often a person's
-    full name and email address, which they did not choose to publish.
+    ``commit`` is the commit in which the entry first appeared. GitHub is asked which pull request
+    that commit came from and who opened it; failing that, whose account the commit belongs to. This
+    needs the gh command and access to the repository; without them the site is built with no
+    attribution. The name in the git history is not used: it is often a person's full name and email
+    address, which they did not choose to publish.
     """
-    if not repository:
+    if not repository or not commit or not re.fullmatch(r"[0-9a-f]{7,64}", commit):
         return None
-    try:
-        found = subprocess.run(["gh", "api", f"repos/{repository}/pulls/{int(number)}", "--jq", ".user.login"],
-                               capture_output=True, text=True, timeout=30)
-    except (OSError, subprocess.SubprocessError):
-        return None
-    login = found.stdout.strip()
-    return login if found.returncode == 0 and re.fullmatch(r"[A-Za-z0-9-]+(\[bot\])?", login) else None
+    for path, field in ((f"repos/{repository}/commits/{commit}/pulls", ".[0].user.login // empty"),
+                        (f"repos/{repository}/commits/{commit}", ".author.login // empty")):
+        try:
+            found = subprocess.run(["gh", "api", path, "--jq", field], capture_output=True, text=True, timeout=30)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        login = found.stdout.strip()
+        if found.returncode == 0 and re.fullmatch(r"[A-Za-z0-9-]+(\[bot\])?", login):
+            return login
+    return None
 
 
 def order(passage: str | None) -> tuple:
@@ -371,6 +382,7 @@ def load(root: pathlib.Path, manifest: dict, repository: str = "") -> list[dict]
     """Every entry of the manifest, with its files read and checked against it."""
     entries = []
     for listed in manifest["contents"]:
+        stamp, commit = added(root, listed["file"])
         kab = root / listed["file"]
         if not kab.is_file():
             raise BuildError(f"{listed['file']} is in the manifest and not in the folder")
@@ -380,8 +392,7 @@ def load(root: pathlib.Path, manifest: dict, repository: str = "") -> list[dict]
                  "sha256": listed["sha256"], "title": listed.get("title") or kab.stem,
                  "passage": listed.get("passage") or "", "theorems": listed.get("theorems") or [],
                  "imports": listed.get("imports") or [], "kab": kab.read_text(encoding="utf-8"),
-                 "exegesis": None, "paper": None, "added": added(root, listed["file"]),
-                 "by": contributor(repository, listed["number"])}
+                 "exegesis": None, "paper": None, "added": stamp, "by": contributor(repository, commit)}
         exegesis = listed.get("exegesis")
         if exegesis:
             md = root / exegesis["file"]

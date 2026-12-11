@@ -1,6 +1,6 @@
 # masorah: index
 
-4 entries, 4 theorems. Every theorem listed here was proved by the kernel of remez (kernel 3, remez 0.6.0). This page is written by the library's automated check; [MANIFEST.json](MANIFEST.json) holds the same in full and is what the signature covers.
+4 entries, 4 theorems. Every theorem listed here was proved by the kernel of remez (kernel 3, remez 0.6.1). This page is written by the library's automated check; [MANIFEST.json](MANIFEST.json) holds the same in full and is what the signature covers.
 
 ## 0001. Israel rearranged
 
@@ -18,18 +18,18 @@
 
 [theorem file](theorems/0002-whole-and-dead-share-their-letters.kab), [exegesis](theorems/0002-whole-and-dead-share-their-letters.md). To cite it: `import "masorah/0002-whole-and-dead-share-their-letters"`
 
-## 0005. 'You have striven' and the wine of the stolen blessing
+## 0003. 'You have striven' and the wine of the stolen blessing
 
 *Genesis 32:29*
 
 - `you_have_striven_and_the_wine_of_the_stolen_blessing`: `permutation(word(torah("Genesis 32:29"), 11), תירש) and occurs(ותירש, torah("Genesis 27:28"))`
 
-[theorem file](theorems/0005-you-have-striven-and-the-wine-of-the-stolen-blessing.kab), [exegesis](theorems/0005-you-have-striven-and-the-wine-of-the-stolen-blessing.md). To cite it: `import "masorah/0005-you-have-striven-and-the-wine-of-the-stolen-blessing"`
+[theorem file](theorems/0003-you-have-striven-and-the-wine-of-the-stolen-blessing.kab), [exegesis](theorems/0003-you-have-striven-and-the-wine-of-the-stolen-blessing.md). To cite it: `import "masorah/0003-you-have-striven-and-the-wine-of-the-stolen-blessing"`
 
-## 0006. The old name stands at the exact center of the speech
+## 0004. The old name stands at the exact center of the speech
 
 *Genesis 17:1-8*
 
 - `the_old_name_stands_at_the_exact_center_of_the_speech`: `word_count(torah("Genesis 17:1-8")) = 99 and word(torah("Genesis 17:1-8"), 50) = אברם and word(torah("Genesis 17:1-8"), 53) = אברהם and word(torah("Genesis 17:5"), 6) = אברם`
 
-[theorem file](theorems/0006-the-old-name-stands-at-the-exact-center-of-the-speech.kab), [exegesis](theorems/0006-the-old-name-stands-at-the-exact-center-of-the-speech.md). To cite it: `import "masorah/0006-the-old-name-stands-at-the-exact-center-of-the-speech"`
+[theorem file](theorems/0004-the-old-name-stands-at-the-exact-center-of-the-speech.kab), [exegesis](theorems/0004-the-old-name-stands-at-the-exact-center-of-the-speech.md). To cite it: `import "masorah/0004-the-old-name-stands-at-the-exact-center-of-the-speech"`

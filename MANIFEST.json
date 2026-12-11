@@ -1,10 +1,10 @@
 {
  "library": "masorah",
  "format": 1,
- "commit": "27a7d4202ce96020d90d9ced5c863da6ee9d8eab",
- "generated": "2026-12-11T15:56:13Z",
+ "commit": "f1dc63797d271c5db699dc456ae20f7bd7068903",
+ "generated": "2026-12-11T16:02:26Z",
  "checked_by": {
-  "remez": "0.6.0",
+  "remez": "0.6.1",
   "kernel": "3"
  },
  "text": {
@@ -103,14 +103,14 @@
    ]
   },
   {
-   "number": 5,
-   "id": "0005",
-   "file": "theorems/0005-you-have-striven-and-the-wine-of-the-stolen-blessing.kab",
+   "number": 3,
+   "id": "0003",
+   "file": "theorems/0003-you-have-striven-and-the-wine-of-the-stolen-blessing.kab",
    "sha256": "ea825d6569904e91eea4e436eaa5bc5f1445c2c4b5f29edee6a6fcad80740132",
    "title": "'You have striven' and the wine of the stolen blessing",
    "passage": "Genesis 32:29",
    "exegesis": {
-    "file": "theorems/0005-you-have-striven-and-the-wine-of-the-stolen-blessing.md",
+    "file": "theorems/0003-you-have-striven-and-the-wine-of-the-stolen-blessing.md",
     "sha256": "49348953f3441cf38504c74fe6e62e15b91e9962b14d7a477564127b2d430e2e",
     "checked": false
    },
@@ -135,14 +135,14 @@
    ]
   },
   {
-   "number": 6,
-   "id": "0006",
-   "file": "theorems/0006-the-old-name-stands-at-the-exact-center-of-the-speech.kab",
+   "number": 4,
+   "id": "0004",
+   "file": "theorems/0004-the-old-name-stands-at-the-exact-center-of-the-speech.kab",
    "sha256": "7ddf07d5edd089ec135b5f8d6eedaf001fe7b2a01e2be3114b325ee98eb968e2",
    "title": "The old name stands at the exact center of the speech",
    "passage": "Genesis 17:1-8",
    "exegesis": {
-    "file": "theorems/0006-the-old-name-stands-at-the-exact-center-of-the-speech.md",
+    "file": "theorems/0004-the-old-name-stands-at-the-exact-center-of-the-speech.md",
     "sha256": "06c320c066225b21a8f541c6fe3d0ca17c3fb76a35f27df94daabd297f52384f",
     "checked": false
    },
