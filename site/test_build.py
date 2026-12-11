@@ -133,13 +133,15 @@ class Pages(unittest.TestCase):
         self.root = pathlib.Path(self.folder.name) / "library"
         self.root.mkdir()
         self.out = pathlib.Path(self.folder.name) / "out"
-        # GitHub is not asked anything in these checks: entry 1 was submitted by "ada", entry 5 by nobody known
+        # Neither git nor GitHub is asked anything in these checks. Entry 1 first appeared in commit "aaa1111",
+        # which "ada" submitted; entry 5 in commit "bbb5555", whose submitter is not known
         self.asked = []
-        self.real = build.contributor
-        build.contributor = lambda repository, number: self.asked.append((repository, number)) or {1: "ada"}.get(number)
+        self.real = build.contributor, build.added
+        build.added = lambda root, file: ("2026-12-10T21:00:00Z", "aaa1111" if "0001-" in file else "bbb5555")
+        build.contributor = lambda repository, commit: self.asked.append((repository, commit)) or {"aaa1111": "ada"}.get(commit)
 
     def tearDown(self):
-        build.contributor = self.real
+        build.contributor, build.added = self.real
         self.folder.cleanup()
 
     def test_the_site_is_built_from_the_manifest_alone(self):
@@ -208,7 +210,7 @@ class Pages(unittest.TestCase):
         manifest["contents"][1]["exegesis"]["sha256"] = hashlib.sha256(md.read_bytes()).hexdigest()
         (self.root / "MANIFEST.json").write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
         build.build(self.root, self.out, repository="someone/library")
-        self.assertEqual(sorted(self.asked), [("someone/library", 1), ("someone/library", 5)])
+        self.assertEqual(sorted(self.asked), [("someone/library", "aaa1111"), ("someone/library", "bbb5555")])
         page = (self.out / "0001-israel-rearranged.html").read_text(encoding="utf-8")
         record = page[page.index("Record</h2>"):page.index('<section id="library"')]
         self.assertIn('<li>Run: today</li><li>Checked in by: <a href="https://github.com/ada">ada</a></li></ul>', record)
@@ -247,7 +249,29 @@ class Pages(unittest.TestCase):
             build.os.environ.pop("GITHUB_REPOSITORY", None)
             if saved is not None:
                 build.os.environ["GITHUB_REPOSITORY"] = saved
-        self.assertIsNone(self.real("", 1))  # with no repository, nobody is asked
+        contributor, added = self.real
+        self.assertIsNone(contributor("", "aaa1111"))  # with no repository, nobody is asked
+        self.assertIsNone(contributor("someone/library", None))  # nor when the commit is not known
+        self.assertIsNone(contributor("someone/library", "main; rm -rf"))  # nor for anything that is not a commit
+        self.assertEqual(added(self.root, "theorems/0001-israel-rearranged.kab"), (None, None))  # not a git folder
+
+    def test_an_entry_is_traced_to_the_commit_that_first_added_it_even_after_renaming(self):
+        import subprocess
+        contributor, added = self.real
+
+        def git(*arguments):
+            subprocess.run(["git", "-C", str(self.root), "-c", "user.name=t", "-c", "user.email=t@example.org",
+                            *arguments], check=True, capture_output=True)
+        library(self.root)
+        git("init", "-q", "-b", "main")
+        git("add", "theorems/0005-second.kab")
+        git("commit", "-q", "-m", "add the entry")
+        first = subprocess.run(["git", "-C", str(self.root), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        git("mv", "theorems/0005-second.kab", "theorems/0002-second.kab")
+        git("commit", "-q", "-m", "renumber")
+        stamp, commit = added(self.root, "theorems/0002-second.kab")
+        self.assertEqual(commit, first)
+        self.assertRegex(stamp, r"^\d{4}-\d\d-\d\dT")
 
     def test_an_entry_with_no_exegesis_still_has_a_page(self):
         library(self.root)

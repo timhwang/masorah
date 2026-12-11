@@ -64,8 +64,8 @@ remez submit runs/…/theorem.kab --exegesis runs/…/report.md      # a result 
 `remez submit` does the following, and you can watch each step:
 
 1. Checks your file on your machine. If any theorem is not proved, it stops.
-2. Gives the file a number and a label, and writes the title and passage as
-   its first lines.
+2. Gives the file the next number in the library and a label, and writes the
+   title and passage as its first lines.
 3. Opens a pull request that adds it. Add `--dry-run` to see the result
    without sending anything, or `--wait` to stay until the outcome is known.
 4. The library's check runs. If it is clean, the pull request merges by
@@ -94,9 +94,13 @@ theorems/0007-israel-rearranged.kab     the theorems
 theorems/0007-israel-rearranged.md      the exegesis, if there is one
 ```
 
-- **The number is the pull request's number.** It is unique, it never
-  changes, and pull request #7 is where entry 0007 came from. Numbers can skip,
-  since a pull request that is not merged still uses its number up.
+- **The number is the next one in the library:** one more than the highest
+  number already there. Entries run 0001, 0002, 0003 in the order they were
+  accepted, and none is skipped. Once an entry is in, its number never changes.
+- **Two submissions at once.** If someone else's entry is accepted while yours
+  is waiting, yours has lost its number. Its pull request will not merge, and
+  the check says why. Close it and run `remez submit` again: it takes the next
+  number.
 - **The label is the title**, in lower-case words joined by hyphens.
 - **The file opens with its title**, and its passage if it has one:
 
@@ -161,9 +165,9 @@ as its body.
   entry, and links to its files.
 - **Attribution.** Each page names whoever submitted the entry, by their
   GitHub name, in the exegesis's Record (or in the library's section if there
-  is no Record). An entry's number is its pull request's number, so the site
-  asks GitHub who opened that pull request. The name and email in the git
-  history are not used.
+  is no Record). The site finds the commit in which the entry first appeared
+  and asks GitHub who opened the pull request it came from. The name and email
+  in the git history are not used.
 
 The site is built by [site/build.py](site/build.py) from the branch `signed`,
 after the signature on the manifest has been checked. The builder publishes
@@ -225,6 +229,17 @@ last published site stays up.
 domain is set as the custom domain under Settings, Pages. Nothing is hosted at
 Vercel. If the domain changes, change it in three places: the DNS, the Pages
 setting, and `--address` in [.github/workflows/site.yml](.github/workflows/site.yml).
+
+**Why a pull request must be up to date.** The branch rule for `main` requires
+a pull request's branch to be up to date before it merges. That is what keeps
+the numbering sound: when two submissions wait at once, both claim the next
+number, and the second is checked again against the library as it stands after
+the first, where the check refuses it. Do not turn that rule off.
+
+**The numbers before 0005.** The first entries were numbered by pull request,
+and two test pull requests used up 3 and 4. On 11 December 2026 the entries
+then numbered 0005 and 0006 were renumbered 0003 and 0004, and the rule was
+changed to the present one. Nothing cited them yet.
 
 **Who can open a pull request.** Only collaborators: the repository's setting
 for creating pull requests is "collaborators only" (Settings, General, Pull
