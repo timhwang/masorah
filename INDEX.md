@@ -1,6 +1,6 @@
 # masorah: index
 
-4 entries, 4 theorems. Every theorem listed here was proved by the kernel of remez (kernel 3, remez 0.6.1). This page is written by the library's automated check; [MANIFEST.json](MANIFEST.json) holds the same in full and is what the signature covers.
+5 entries, 5 theorems. Every theorem listed here was proved by the kernel of remez (kernel 3, remez 0.6.1). This page is written by the library's automated check; [MANIFEST.json](MANIFEST.json) holds the same in full and is what the signature covers.
 
 ## 0001. Israel rearranged
 
@@ -33,3 +33,11 @@
 - `the_old_name_stands_at_the_exact_center_of_the_speech`: `word_count(torah("Genesis 17:1-8")) = 99 and word(torah("Genesis 17:1-8"), 50) = אברם and word(torah("Genesis 17:1-8"), 53) = אברהם and word(torah("Genesis 17:5"), 6) = אברם`
 
 [theorem file](theorems/0004-the-old-name-stands-at-the-exact-center-of-the-speech.kab), [exegesis](theorems/0004-the-old-name-stands-at-the-exact-center-of-the-speech.md). To cite it: `import "masorah/0004-the-old-name-stands-at-the-exact-center-of-the-speech"`
+
+## 0005. God's name across the seam of the Sabbath
+
+*Genesis*
+
+- `god_s_name_across_the_seam_of_the_sabbath`: `initials("יום הששי ויכלו השמים") = יהוה`
+
+[theorem file](theorems/0005-god-s-name-across-the-seam-of-the-sabbath.kab), [exegesis](theorems/0005-god-s-name-across-the-seam-of-the-sabbath.md). To cite it: `import "masorah/0005-god-s-name-across-the-seam-of-the-sabbath"`

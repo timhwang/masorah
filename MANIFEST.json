@@ -1,8 +1,8 @@
 {
  "library": "masorah",
  "format": 1,
- "commit": "1e86a3d7ae6a127d31ba5dab635661a9aa86fa9f",
- "generated": "2026-12-11T16:18:25Z",
+ "commit": "239ace5377269ad38c73f3c1aec32a3dbbe6f44f",
+ "generated": "2026-12-11T19:12:05Z",
  "checked_by": {
   "remez": "0.6.1",
   "kernel": "3"
@@ -42,8 +42,8 @@
    }
   ]
  },
- "entries": 4,
- "theorems": 4,
+ "entries": 5,
+ "theorems": 5,
  "contents": [
   {
    "number": 1,
@@ -162,6 +162,31 @@
        "stated": null
       }
      ],
+     "cites": []
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "id": "0005",
+   "file": "theorems/0005-god-s-name-across-the-seam-of-the-sabbath.kab",
+   "sha256": "1e86010e2c327ffe2ddcefeb91765aa5499f0b5113a33e5631e2d7294cd4b3b7",
+   "title": "God's name across the seam of the Sabbath",
+   "passage": "Genesis",
+   "exegesis": {
+    "file": "theorems/0005-god-s-name-across-the-seam-of-the-sabbath.md",
+    "sha256": "10a0e6e78d3dbe031d7918d93600c198a36e05f2d534f834c8b110098334a351",
+    "checked": false
+   },
+   "imports": [],
+   "theorems": [
+    {
+     "name": "god_s_name_across_the_seam_of_the_sabbath",
+     "statement": "initials(\"יום הששי ויכלו השמים\") = יהוה",
+     "statement_sha256": "2938f513bfa3c0753538143179f8e163f8647ff2e82191fe15b9f9d0635f079f",
+     "proof": "decide",
+     "proved": true,
+     "rests_on": [],
      "cites": []
     }
    ]
