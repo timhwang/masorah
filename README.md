@@ -170,6 +170,11 @@ is treated as untrusted text: it is escaped, and only plain Markdown (headings,
 paragraphs, lists, tables, quotations, code, bold, italic, links) is given any
 meaning.
 
+A link to any page previews with the library's card,
+[site/social-card.png](site/social-card.png). The card's address is taken from
+the repository's GitHub Pages address; if the site moves to its own domain,
+pass it to the builder with `--address`.
+
 To build it on your own machine, from a copy of the signed branch:
 
 ```bash

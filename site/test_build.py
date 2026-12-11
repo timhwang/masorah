@@ -152,6 +152,18 @@ class Pages(unittest.TestCase):
         for name in ("MANIFEST.json", "MANIFEST.json.sig", "SIGNERS"):  # read to build the site, not part of it
             self.assertFalse((self.out / name).exists(), name)
         self.assertFalse((self.out / "theorems/0009-not-listed.kab").exists())  # not in the manifest, not published
+        # a link to any page previews with the library's card, at the address the site is served from
+        self.assertTrue((self.out / "social-card.png").is_file())
+        for name in ("index.html", "0001-israel-rearranged.html"):
+            page = (self.out / name).read_text(encoding="utf-8")
+            self.assertIn('<meta property="og:image" content="https://someone.github.io/library/social-card.png">', page)
+            self.assertIn('<meta name="twitter:card" content="summary_large_image">', page)
+            self.assertIn('<meta property="og:title" content="', page)
+        build.build(self.root, self.out, repository="someone/library", address="https://example.org")
+        self.assertIn('content="https://example.org/social-card.png"', (self.out / "index.html").read_text(encoding="utf-8"))
+        build.build(self.root, self.out, repository="")
+        self.assertNotIn("og:image", (self.out / "index.html").read_text(encoding="utf-8"))
+        build.build(self.root, self.out, repository="someone/library")
         self.assertNotIn("stray", (self.out / "index.html").read_text(encoding="utf-8"))
 
     def test_an_entry_page_is_laid_out_as_a_paper(self):
