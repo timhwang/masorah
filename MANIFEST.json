@@ -1,8 +1,8 @@
 {
  "library": "masorah",
  "format": 1,
- "commit": "0e87651f3b156ddc44aa41e8394e555a2ae02f16",
- "generated": "2026-12-10T21:06:49Z",
+ "commit": "d2185992c33b32e66ec104a85f5de7e908000a53",
+ "generated": "2026-12-11T14:57:54Z",
  "checked_by": {
   "remez": "0.6.0",
   "kernel": "3"

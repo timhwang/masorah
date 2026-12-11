@@ -1,0 +1,71 @@
+# After the library is signed: build its website from the signed copy and
+# publish it with GitHub Pages.
+#
+# The site is built only from the branch "signed", and only after the signature
+# on its manifest has been checked against the published key. The builder
+# refuses any file that differs from what the manifest lists. A failure here
+# does not affect signing: this is a separate workflow.
+name: site
+
+on:
+  workflow_run:
+    workflows: [sign]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read   # to ask who submitted each entry
+
+concurrency:
+  group: site
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: signed
+          fetch-depth: 0
+
+      - name: Confirm the signature against the published key
+        run: ssh-keygen -Y verify -f SIGNERS -I masorah -n remez-library -s MANIFEST.json.sig < MANIFEST.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the pinned checker
+        run: python -m pip install --quiet tools/remez-*.whl
+
+      - name: Check the builder
+        run: python -m unittest discover -s site
+
+      - name: Build the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python site/build.py . --out _site
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    name: deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -3,3 +3,5 @@
 /MANIFEST.json.sig
 /INDEX.md
 .DS_Store
+# The website, when built here by hand.
+/_site/

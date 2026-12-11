@@ -1,0 +1,124 @@
+/* The look of the library's website: a paper on each page, a plain list on the index. */
+:root {
+  --bg: #ffffff; --fg: #1c1b1a; --muted: #6b6460; --rule: #e3dfda; --link: #1565a8;
+  --bar: #282623; --bar-fg: #f9f7f7; --code: #f6f4f1; --tag: #efece8;
+  --sans: "Helvetica Neue", "Segoe UI", Helvetica, Arial, "Arial Hebrew", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #282623; --fg: #f9f7f7; --muted: #ada4a4; --rule: #45413c; --link: #2198d4;
+          --bar: #1c1a18; --code: #1f1d1b; --tag: #38342f; }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 4.5rem; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 300 16px/1.5 var(--sans); }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+code, pre { font-family: var(--mono); font-size: 0.875em; }
+pre { background: var(--code); padding: 0.9rem 1rem; margin: 0 0 1rem; overflow-x: auto; line-height: 1.55;
+      border-radius: 3px; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { font-size: 1em; }
+strong { font-weight: 700; }
+
+/* the bar across the top */
+.bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between;
+       gap: 1rem; min-height: 3.5rem; padding: 0 1rem; background: var(--bar); color: var(--bar-fg); }
+.bar .mark { color: inherit; text-decoration: none; font-size: 1.35rem; font-weight: 400; letter-spacing: 0.02em; }
+.bar .mark span { opacity: 0.7; margin-left: 0.4rem; font-size: 1.1rem; }
+
+/* a paper */
+.page { display: grid; grid-template-columns: 13rem minmax(0, 52rem); gap: 0 2.5rem; justify-content: center;
+        padding: 1rem; }
+.toc { position: sticky; top: 5.5rem; align-self: start; max-height: calc(100vh - 6.5rem); overflow-y: auto; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 0 0 0.45rem; }
+.toc li.depth1 { padding-left: 1.4rem; }
+.toc a { display: flex; gap: 0.6rem; color: var(--muted); font-size: 0.85rem; font-weight: 700; line-height: 1.3;
+         text-decoration: none; }
+.toc a:hover { color: var(--fg); }
+.toc li.depth1 a { font-weight: 400; }
+.toc .tag { min-width: 0.8rem; color: var(--fg); }
+article .meta { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 0.25rem 0 1rem; }
+article h1 { text-align: center; font-size: 1.7rem; font-weight: 400; line-height: 1.3; margin: 0 auto 1rem;
+             max-width: 38rem; text-wrap: balance; }
+article .passage { text-align: center; margin: 0 0 1.75rem; font-size: 1.05rem; }
+article p, .use p { margin: 0 0 1rem; text-align: justify; hyphens: auto; }
+article p[dir="rtl"] { font-size: 1.15rem; line-height: 1.7; }
+.abstract { margin: 0 0 1.5rem; }
+.abstract p > em:first-child { font-style: normal; font-weight: 700; }
+article h2 { font-size: 1.4rem; font-weight: 700; margin: 1.9rem 0 1rem; line-height: 1.25; }
+article h3 { font-size: 1.2rem; font-weight: 700; margin: 1.4rem 0 0.9rem; }
+article h4, article h5, article h6 { font-size: 1rem; font-weight: 700; margin: 1.2rem 0 0.6rem; }
+article h2 .tag, article h3 .tag { display: inline-block; min-width: 2.2rem; margin-right: 0.4rem; }
+article ul, article ol { margin: 0 0 1rem; padding-left: 1.6rem; }
+article li { margin: 0 0 0.3rem; }
+article blockquote { margin: 0 0 1rem; padding: 0 0 0 1rem; border-left: 3px solid var(--rule); color: var(--muted); }
+article hr, .index hr { border: 0; border-top: 1px solid var(--rule); margin: 1.5rem 0; }
+.scroll { overflow-x: auto; margin: 0 0 1rem; }
+table { border-collapse: collapse; margin: 0 auto; font-size: 0.95rem; }
+thead tr { border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg); }
+tbody tr:last-child { border-bottom: 2px solid var(--fg); }
+th, td { padding: 0.35rem 0.75rem; text-align: left; vertical-align: top; }
+th { font-weight: 700; }
+
+/* what the library itself says about an entry */
+.library { margin-top: 2.5rem; padding-top: 0.25rem; border-top: 1px solid var(--rule); }
+.facts { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.5rem 1rem; margin: 0 0 1.5rem; }
+.facts dt { font-weight: 700; font-size: 0.9rem; padding-top: 0.1rem; }
+.facts dd { margin: 0; min-width: 0; }
+.facts pre { margin: 0; }
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin: 2.5rem 0 2rem; padding-top: 1rem;
+         border-top: 1px solid var(--rule); font-size: 0.9rem; font-weight: 400; }
+.pager a { text-decoration: none; max-width: 48%; }
+.pager a:hover { text-decoration: underline; }
+.pager a[rel="next"] { text-align: right; margin-left: auto; }
+
+/* the index */
+.masthead { background: var(--code); border-bottom: 1px solid var(--rule); padding: 3rem 1rem 2.5rem; text-align: center; }
+.masthead h1 { font-size: 1.9rem; font-weight: 400; line-height: 1.3; margin: 0 auto 0.75rem; max-width: 36rem;
+               text-wrap: balance; }
+.masthead .meta { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.index { max-width: 62rem; margin: 0 auto; padding: 2.25rem 1rem 1.5rem; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; padding: 0 0 0.9rem;
+         border-bottom: 1px solid var(--fg); font-size: 0.9rem; font-weight: 400; }
+.tools input { flex: 1 1 16rem; max-width: 26rem; }
+.tools input, .tools select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--muted);
+                              border-radius: 3px; padding: 0.4rem 0.6rem; }
+#count { color: var(--muted); }
+.entries { list-style: none; margin: 0 0 2.5rem; padding: 0; }
+.entries > li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 11rem; gap: 0 1.25rem; padding: 1.1rem 0;
+                border-bottom: 1px solid var(--rule); }
+.entries > li[hidden] { display: none; }
+.entries .num { font-family: var(--mono); font-size: 0.9rem; color: var(--muted); text-decoration: none; padding-top: 0.2rem; }
+.entries h2 { font-size: 1.15rem; font-weight: 700; margin: 0 0 0.35rem; line-height: 1.3; }
+.entries h2 a { color: var(--fg); text-decoration: none; }
+.entries h2 a:hover { color: var(--link); text-decoration: underline; }
+.entries .said { margin: 0 0 0.6rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+                 line-clamp: 3; overflow: hidden; }
+.entries .formal { margin: 0 0 0.6rem; padding: 0.5rem 0.75rem; font-size: 0.8rem; max-height: 6.5rem; overflow-y: auto; }
+.tags { margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.tags .tag { background: var(--tag); border-radius: 3px; padding: 0.1rem 0.5rem; font-size: 0.78rem; font-weight: 400; }
+.tags .tag.op { font-family: var(--mono); font-size: 0.74rem; }
+.entries .where { text-align: right; font-size: 0.9rem; font-weight: 400; }
+.entries .where span { display: block; }
+.entries .where .date { color: var(--muted); font-size: 0.82rem; margin-top: 0.2rem; }
+.use { max-width: 42rem; margin-bottom: 2rem; }
+.use h2 { font-size: 1.2rem; font-weight: 700; margin: 0 0 0.75rem; }
+.use p { text-align: left; }
+
+@media (max-width: 62rem) {
+  .page { grid-template-columns: minmax(0, 52rem); }
+  .toc { position: static; max-height: none; margin: 0 0 1.25rem; padding: 0 0 0.75rem; border-bottom: 1px solid var(--rule); }
+}
+@media (max-width: 40rem) {
+  article p, .use p { text-align: left; }
+  .entries > li { grid-template-columns: 2.75rem minmax(0, 1fr); }
+  .entries .where { grid-column: 2; text-align: left; margin-top: 0.6rem; }
+  .entries .where span { display: inline; margin-right: 0.75rem; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  .facts dd { margin-bottom: 0.6rem; }
+}
+@media print {
+  .bar, .toc, .pager, .tools { display: none; }
+  .page { display: block; }
+}
