@@ -1,0 +1,7 @@
+-- Title: 'You have striven' and the wine of the stolen blessing
+-- Passage: Genesis 32:29
+-- Proposed by an AI model; proved by the prover of remez.
+-- שרית (sarita, 'you have striven', in 'for you have striven with God and with men and prevailed', Genesis 32:29) is made of the same four letters as תירש (tirosh, 'new wine'). That word appears in Genesis 27:28, in the blessing of 'grain and new wine' that Jacob took from his brother Esau by disguise.
+
+theorem you_have_striven_and_the_wine_of_the_stolen_blessing : permutation(word(torah("Genesis 32:29"), 11), תירש) and occurs(ותירש, torah("Genesis 27:28"))
+by split(witness([4, 3, 2, 1], decide), witness(10, decide))
