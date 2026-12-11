@@ -329,6 +329,16 @@ class Pages(unittest.TestCase):
         (library_again / "MANIFEST.json").unlink()
         self.assertEqual(build.main([str(library_again), "--out", str(self.out)]), 1)
 
+    def test_known_or_new_is_read_however_drash_has_worded_it(self):
+        for line, means in [("*Known or new.* New: the model knows of no earlier source for it.", "new"),
+                            ("*Known or new.* No earlier source known for this specific proposition.", "new"),
+                            ("*Known or new.* A known teaching: Rashi on Genesis 1:1.", "known"),
+                            ("*Known or new.* A known teaching, confirmed in [Rashi](https://x), which has the words: “…”", "known"),
+                            ("*Known or new.* Said to be a known teaching, but not confirmed. The model names Rashi.", "unconfirmed"),
+                            ("*Known or new.* Something else entirely.", ""), ("No such line.", "")]:
+            self.assertEqual(build._standing({"paper": {"opening": [("para", line)]}}), means, line)
+        self.assertEqual(build._standing({"paper": None}), "")
+
     def test_sorting_and_tags(self):
         self.assertLess(build.order("Genesis 32:23-33"), build.order("Exodus 3"))
         self.assertLess(build.order("Genesis 2:4"), build.order("Genesis 17:1-8"))

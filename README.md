@@ -60,6 +60,7 @@ collaborators. To become one, send a direct message to
 ```bash
 remez submit my-theorems.kab --title "What it shows" --passage "Genesis 32:23-33"
 remez submit runs/…/theorem.kab --exegesis runs/…/report.md      # a result from drash
+drash submit                                                     # the same, for the run drash just made
 ```
 
 `remez submit` does the following, and you can watch each step:
