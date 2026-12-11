@@ -1,0 +1,5 @@
+-- Title: A duplicate test
+-- Passage: Genesis 32:23-33
+
+theorem a_duplicate_test : permutation(ישראל, "שיר אל") and permutation(ישראל, "לי ראש")
+by split(witness([2, 1, 3, 4, 5], decide), witness([5, 1, 3, 4, 2], decide))
