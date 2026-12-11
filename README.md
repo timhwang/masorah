@@ -143,7 +143,7 @@ is the copy `remez library sync` trusts. Its fingerprint is
 
 ## The website
 
-The library can be read at **<https://timhwang.github.io/masorah/>**: an index
+The library can be read at **<https://masorah.dev>**: an index
 of every entry, and one page per entry laid out like a paper, with the exegesis
 as its body.
 
@@ -172,8 +172,8 @@ meaning.
 
 A link to any page previews with the library's card,
 [site/social-card.png](site/social-card.png). The card's address is taken from
-the repository's GitHub Pages address; if the site moves to its own domain,
-pass it to the builder with `--address`.
+the address given to the builder with `--address`, which the `site` workflow
+sets to `https://masorah.dev`.
 
 To build it on your own machine, from a copy of the signed branch:
 
@@ -215,6 +215,13 @@ that secret, put the public half in `SIGNERS` and in
 publishes with GitHub Pages, which is set to take its pages from GitHub Actions
 (Settings, Pages). If the site fails to build, signing is not affected, and the
 last published site stays up.
+
+**The domain.** `masorah.dev` is registered and its DNS is kept at Vercel: four
+`A` records for the bare name pointing at GitHub Pages (185.199.108.153 to
+185.199.111.153), and a `CNAME` for `www` pointing at `timhwang.github.io`. The
+domain is set as the custom domain under Settings, Pages. Nothing is hosted at
+Vercel. If the domain changes, change it in three places: the DNS, the Pages
+setting, and `--address` in [.github/workflows/site.yml](.github/workflows/site.yml).
 
 **Who can open a pull request.** Only collaborators: the repository's setting
 for creating pull requests is "collaborators only" (Settings, General, Pull
