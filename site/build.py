@@ -430,6 +430,28 @@ def retold(root: pathlib.Path, entry: dict) -> str:
 
 # -- pages ----------------------------------------------------------------------------------------------------------
 
+#: Where the site is served from; set by build(). The card that link previews show needs a full address.
+_ADDRESS = ""
+
+
+def address_of(repository: str) -> str:
+    """Where GitHub Pages serves a repository's site, or '' if the repository is not known."""
+    owner, _, name = repository.partition("/")
+    return f"https://{owner.lower()}.github.io/{name}/" if owner and name else ""
+
+
+def _preview(title: str, description: str) -> str:
+    """What a link to the page shows when it is shared: a title, a line, and the library's card."""
+    tags = [f'<meta property="og:title" content="{html.escape(title, quote=True)}">',
+            f'<meta property="og:description" content="{html.escape(description, quote=True)}">',
+            '<meta property="og:type" content="website">', '<meta property="og:site_name" content="masorah">']
+    if _ADDRESS:
+        tags += [f'<meta property="og:image" content="{html.escape(_ADDRESS, quote=True)}social-card.png">',
+                 '<meta property="og:image:width" content="1280">', '<meta property="og:image:height" content="640">',
+                 '<meta name="twitter:card" content="summary_large_image">']
+    return "\n".join(tags)
+
+
 def _shell(title: str, body: str, description: str) -> str:
     return f"""<!doctype html>
 <html lang="en">
@@ -438,6 +460,7 @@ def _shell(title: str, body: str, description: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description, quote=True)}">
+{_preview(title, description)}
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -632,17 +655,21 @@ and to no one else.</p>
 
 
 def build(root: pathlib.Path, out: pathlib.Path, manifest_path: pathlib.Path | None = None,
-          repository: str | None = None) -> list[str]:
+          repository: str | None = None, address: str | None = None) -> list[str]:
     """Write the site to ``out`` and return the pages written.
 
     ``repository`` is the library's repository on GitHub, as owner/name. It is linked from the front
     page and asked who submitted each entry. Left out, it is read from the folder's git remote.
+    ``address`` is where the site will be served, for the card shown in link previews. Left out, it is
+    the repository's GitHub Pages address.
     """
+    global _ADDRESS
     manifest_path = manifest_path or root / "MANIFEST.json"
     if not manifest_path.is_file():
         raise BuildError(f"no manifest at {manifest_path}: build from the signed copy, or pass --manifest")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     repository = repository_of(root) if repository is None else repository
+    _ADDRESS = (address_of(repository) if address is None else address).rstrip("/") + "/" if (address or repository) else ""
     entries = load(root, manifest, repository)
 
     if out.exists():
@@ -661,6 +688,9 @@ def build(root: pathlib.Path, out: pathlib.Path, manifest_path: pathlib.Path | N
     (out / "index.html").write_text(index_page(entries, manifest, repository), encoding="utf-8")
     written.append("index.html")
     shutil.copyfile(pathlib.Path(__file__).parent / "style.css", out / "style.css")
+    card = pathlib.Path(__file__).parent / "social-card.png"
+    if card.is_file():
+        shutil.copyfile(card, out / "social-card.png")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     return written
 
@@ -672,10 +702,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--manifest", help="the manifest to build from (default: MANIFEST.json in the folder)")
     parser.add_argument("--repository", metavar="OWNER/NAME",
                         help="the library's repository on GitHub (default: the folder's git remote)")
+    parser.add_argument("--address", metavar="URL",
+                        help="where the site is served, e.g. a custom domain (default: the repository's "
+                             "GitHub Pages address)")
     args = parser.parse_args(argv)
     try:
         written = build(pathlib.Path(args.root), pathlib.Path(args.out),
-                        pathlib.Path(args.manifest) if args.manifest else None, args.repository)
+                        pathlib.Path(args.manifest) if args.manifest else None, args.repository, args.address)
     except BuildError as error:
         print(f"site: {error}", file=sys.stderr)
         return 1
