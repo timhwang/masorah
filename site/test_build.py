@@ -256,7 +256,10 @@ class Pages(unittest.TestCase):
         self.assertIn('<header class="masthead">\n<h1>A shared library of proved theorems about the letters of the Torah</h1>\n'
                       '<p class="meta">2 theorems · verified with remez 0.6.0</p>\n</header>', page)
         self.assertLess(page.index("</header>\n<main"), page.index('<div class="tools">'))
-        self.assertNotIn("<footer", page)
+        # the one thing the foot of the page says: who may add to the library
+        foot = page[page.index("<footer"):page.index("</footer>")]
+        self.assertIn("Theorems are added only by its collaborators", foot)
+        self.assertIn('<a href="https://github.com/someone/library">the repository</a>', foot)
         self.assertNotIn("MANIFEST", page)
         self.assertNotIn("<nav>", page)
         self.assertIn('data-order="00.0032.0023"', page)

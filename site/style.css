@@ -103,6 +103,9 @@ th { font-weight: 700; }
 .entries .where span { display: block; }
 .entries .where .date { color: var(--muted); font-size: 0.82rem; margin-top: 0.2rem; }
 .use { max-width: 42rem; margin-bottom: 2rem; }
+.foot { margin: 2.5rem 0 0.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted);
+        font-size: 0.85rem; }
+.foot p { margin: 0; max-width: 42rem; }
 .use h2 { font-size: 1.2rem; font-weight: 700; margin: 0 0 0.75rem; }
 .use p { text-align: left; }
 

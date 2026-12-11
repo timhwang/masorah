@@ -1,7 +1,7 @@
 # Masorah
 
 A shared library of proved theorems about the letters of the Torah, each with
-an exegesis if its author wrote one. Anyone with write access can add to it. Nothing
+an exegesis if its author wrote one. Its collaborators can add to it. Nothing
 gets in unless the proof kernel of [remez](https://github.com/timhwang/remez)
 proves it, and everything that is in is listed in a manifest that the library
 signs.
@@ -21,8 +21,8 @@ keeps to the same idea: results are handed on only with the count checked.
 
 ## Use it
 
-You need remez installed. Anyone can read the library; adding to it needs write
-access to this repository.
+You need remez installed. Anyone can read the library and cite it. Adding to
+it is for collaborators only: see [Contribute](#contribute).
 
 ```bash
 remez library sync                      # download the signed library and verify it
@@ -49,6 +49,10 @@ check your file, the kernel proves the imported entry again on your machine. The
 signature tells you the copy is the library's; the kernel tells you it is true.
 
 ## Contribute
+
+**Only collaborators can contribute.** The repository is public to read, but
+pull requests can be opened only by people who have been added to it as
+collaborators. To become one, ask the owner.
 
 ```bash
 remez submit my-theorems.kab --title "What it shows" --passage "Genesis 32:23-33"
@@ -182,8 +186,8 @@ workflows, the pinned checker, the key file, this page) needs your review, by
 the rule in [.github/CODEOWNERS](.github/CODEOWNERS), and the check refuses it
 as a submission besides. You make such changes yourself, directly on `main`.
 
-**Adding a contributor.** Give them write access to this repository. They also
-need remez, to check and submit.
+**Adding a contributor.** Add them as a collaborator with write access
+(Settings, Collaborators). They also need remez, to check and submit.
 
 **Upgrading the checker.** The check installs the copy of remez in
 [tools/](tools/), so every entry is judged by one known version. To upgrade,
@@ -207,10 +211,10 @@ publishes with GitHub Pages, which is set to take its pages from GitHub Actions
 (Settings, Pages). If the site fails to build, signing is not affected, and the
 last published site stays up.
 
-**Pull requests from outside.** The repository is public, so anyone can open a
-pull request, and the check will run on it and report. Nothing merges unless
-someone with write access turns on auto-merge for it or merges it, which is
-what `remez submit` does for a contributor's own submission.
+**Who can open a pull request.** Only collaborators: the repository's setting
+for creating pull requests is "collaborators only" (Settings, General, Pull
+Requests). Anyone else can read, fork and cite, and cannot propose a change
+here. A collaborator is someone you have added under Settings, Collaborators.
 
 **What a contributor could still do.** Someone with write access who set out
 to cause trouble could get an unproved file onto `main` by forging the check's
