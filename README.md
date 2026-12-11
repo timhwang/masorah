@@ -1,7 +1,7 @@
 # Masorah
 
 A shared library of proved theorems about the letters of the Torah, each with
-an exegesis if its author wrote one. Anyone with access can add to it. Nothing
+an exegesis if its author wrote one. Anyone with write access can add to it. Nothing
 gets in unless the proof kernel of [remez](https://github.com/timhwang/remez)
 proves it, and everything that is in is listed in a manifest that the library
 signs.
@@ -21,7 +21,8 @@ keeps to the same idea: results are handed on only with the count checked.
 
 ## Use it
 
-You need remez installed, and access to this repository.
+You need remez installed. Anyone can read the library; adding to it needs write
+access to this repository.
 
 ```bash
 remez library sync                      # download the signed library and verify it
@@ -136,6 +137,43 @@ The library's key is in [SIGNERS](SIGNERS) and is also built into remez, which
 is the copy `remez library sync` trusts. Its fingerprint is
 `SHA256:MY9FfVnIZWd9k4kaheTukPaSr3U/W3N9UMRrEW1tM3Y`.
 
+## The website
+
+The library can be read at **<https://timhwang.github.io/masorah/>**: an index
+of every entry, and one page per entry laid out like a paper, with the exegesis
+as its body.
+
+- **The index** lists each entry with its number, title, passage, plain
+  statement and formal statement, the operations it uses, what it rests on,
+  whether it is a known teaching or new (when its exegesis says), and when it
+  was added. It opens newest first, and can be filtered by any word and ordered
+  by number or by passage.
+- **An entry's page** takes its title, opening and numbered sections from the
+  entry's `.md` file. An entry with no exegesis gets a page made from its
+  `.kab` file. Every page ends with a short section the library writes itself:
+  the theorem's formal name, the check it passed, the line that cites the
+  entry, and links to its files.
+- **Attribution.** Each page names whoever submitted the entry, by their
+  GitHub name, in the exegesis's Record (or in the library's section if there
+  is no Record). An entry's number is its pull request's number, so the site
+  asks GitHub who opened that pull request. The name and email in the git
+  history are not used.
+
+The site is built by [site/build.py](site/build.py) from the branch `signed`,
+after the signature on the manifest has been checked. The builder publishes
+only what the manifest lists, and stops if a file differs from it. An exegesis
+is treated as untrusted text: it is escaped, and only plain Markdown (headings,
+paragraphs, lists, tables, quotations, code, bold, italic, links) is given any
+meaning.
+
+To build it on your own machine, from a copy of the signed branch:
+
+```bash
+git fetch origin signed && git worktree add ../masorah-signed origin/signed
+python site/build.py ../masorah-signed --out _site      # then open _site/index.html
+python -m unittest discover -s site                     # the builder's own checks
+```
+
 ## For the owner
 
 **What merges without you, and what does not.** A pull request that only adds
@@ -163,6 +201,16 @@ of the `signing` environment, which only runs started from `main` can read. To
 replace it: make a new key (`ssh-keygen -t ed25519`), store the private half as
 that secret, put the public half in `SIGNERS` and in
 `src/remez/data/libraries.json` in remez, and run the `sign` workflow.
+
+**The website.** The `site` workflow runs after every successful signing and
+publishes with GitHub Pages, which is set to take its pages from GitHub Actions
+(Settings, Pages). If the site fails to build, signing is not affected, and the
+last published site stays up.
+
+**Pull requests from outside.** The repository is public, so anyone can open a
+pull request, and the check will run on it and report. Nothing merges unless
+someone with write access turns on auto-merge for it or merges it, which is
+what `remez submit` does for a contributor's own submission.
 
 **What a contributor could still do.** Someone with write access who set out
 to cause trouble could get an unproved file onto `main` by forging the check's
