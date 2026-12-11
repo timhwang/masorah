@@ -420,12 +420,19 @@ def _said(entry: dict) -> str:
 
 
 def _standing(entry: dict) -> str:
-    """'known' or 'new' if the exegesis says which, else ''."""
+    """'known', 'unconfirmed' (said to be known, with no source confirmed) or 'new', if the exegesis says; else ''.
+
+    The line has been worded several ways as drash has changed, and all of them are read here.
+    """
     for block in (entry["paper"] or {}).get("opening", []):
-        found = block[0] == "para" and re.match(r"^\*Known or new\.\*\s*(\w+(?:\s+\w+)?)", block[1])
+        found = block[0] == "para" and re.match(r"^\*Known or new\.\*\s*(.*)", block[1])
         if found:
             said = found.group(1).lower()
-            return "new" if said.startswith("new") else "known" if "known" in said else ""
+            if said.startswith(("new", "no earlier source")):
+                return "new"
+            if said.startswith("said to be"):
+                return "unconfirmed"
+            return "known" if said.startswith("a known") else ""
     return ""
 
 
@@ -614,7 +621,8 @@ def index_page(entries: list[dict], manifest: dict, repository: str = "") -> str
         statements = [theorem["statement"] for theorem in entry["theorems"]]
         tags = [f'<span class="tag op">{html.escape(op)}</span>' for op in operations(statements)]
         if entry["standing"]:
-            tags.append(f'<span class="tag">{"a known teaching" if entry["standing"] == "known" else "new"}</span>')
+            tags.append('<span class="tag">' + {"known": "a known teaching", "unconfirmed": "said to be known",
+                                                "new": "new"}[entry["standing"]] + "</span>")
         if len(entry["theorems"]) > 1:
             tags.append(f'<span class="tag">{len(entry["theorems"])} theorems</span>')
         basis = rests_on(entry["theorems"])
