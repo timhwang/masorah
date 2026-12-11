@@ -49,7 +49,7 @@ jobs:
       - name: Build the site
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python site/build.py . --out _site
+        run: python site/build.py . --out _site --address https://masorah.dev
 
       - uses: actions/upload-pages-artifact@v5
         with:
