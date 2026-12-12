@@ -1,6 +1,6 @@
 # masorah: index
 
-8 entries, 8 theorems. Every theorem listed here was proved by the kernel of remez (kernel 3, remez 0.6.4). This page is written by the library's automated check; [MANIFEST.json](MANIFEST.json) holds the same in full and is what the signature covers.
+9 entries, 9 theorems. Every theorem listed here was proved by the kernel of remez (kernel 3, remez 0.6.4). This page is written by the library's automated check; [MANIFEST.json](MANIFEST.json) holds the same in full and is what the signature covers.
 
 ## 0001. Israel rearranged
 
@@ -65,3 +65,11 @@
 - `your_name_three_times_on_each_side_with_shechem_between`: `permutation(שכם, שמך) and occurs(שמך, torah("Genesis 32:28")) and occurs(שמך, torah("Genesis 32:29")) and occurs(שמך, torah("Genesis 32:30")) and word(torah("Genesis 35:10"), 4) = שמך and word(torah("Genesis 35:10"), 8) = שמך and word(torah("Genesis 35:10"), 15) = שמך and (forall w in words(torah("Genesis 32:31-35:9")), w != שמך) and (forall w in words(torah("Genesis 32:23-33:17")), w != שכם) and (forall w in words(torah("Genesis 35:5-35:15")), w != שכם) and word(torah("Genesis 33:18"), 5) = שכם and word(torah("Genesis 35:4"), 21) = שכם`
 
 [theorem file](theorems/0008-your-name-three-times-on-each-side-with-shechem-between.kab), [exegesis](theorems/0008-your-name-three-times-on-each-side-with-shechem-between.md). To cite it: `import "masorah/0008-your-name-three-times-on-each-side-with-shechem-between"`
+
+## 0009. The 72-72 pair happens only at the sea
+
+*the whole Torah*
+
+- `the_72_72_pair_happens_only_at_the_sea`: `(forall v in verses(torah("Exodus 14:19-21")), length(v) = 72) and (forall i in 1..5852, length(verse(torah("Torah"), i)) != 72 or length(verse(torah("Torah"), i + 1)) != 72 or verse(torah("Torah"), i) = torah("Exodus 14:19") or verse(torah("Torah"), i) = torah("Exodus 14:20"))`
+
+[theorem file](theorems/0009-the-72-72-pair-happens-only-at-the-sea.kab), [exegesis](theorems/0009-the-72-72-pair-happens-only-at-the-sea.md). To cite it: `import "masorah/0009-the-72-72-pair-happens-only-at-the-sea"`

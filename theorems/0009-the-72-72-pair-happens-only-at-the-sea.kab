@@ -1,0 +1,7 @@
+-- Title: The 72-72 pair happens only at the sea
+-- Passage: the whole Torah
+-- Proposed by an AI model; proved by the prover of remez.
+-- Exodus 14:19, 14:20 and 14:21, the verses about the splitting of the Red Sea, each have exactly 72 letters. In all 5,853 verses of the Torah, no other two neighbouring verses both have 72 letters, so a run of three cannot occur anywhere else.
+
+theorem the_72_72_pair_happens_only_at_the_sea : (forall v in verses(torah("Exodus 14:19-21")), length(v) = 72) and (forall i in 1..5852, length(verse(torah("Torah"), i)) != 72 or length(verse(torah("Torah"), i + 1)) != 72 or verse(torah("Torah"), i) = torah("Exodus 14:19") or verse(torah("Torah"), i) = torah("Exodus 14:20"))
+by decide

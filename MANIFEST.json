@@ -1,8 +1,8 @@
 {
  "library": "masorah",
  "format": 1,
- "commit": "67a28e93312fac072214e912c1af87b368b1d27b",
- "generated": "2026-12-12T15:24:32Z",
+ "commit": "9ba89eced19a89bc135ced7dbd275584e7229e93",
+ "generated": "2026-12-12T15:36:47Z",
  "checked_by": {
   "remez": "0.6.4",
   "kernel": "3"
@@ -42,8 +42,8 @@
    }
   ]
  },
- "entries": 8,
- "theorems": 8,
+ "entries": 9,
+ "theorems": 9,
  "contents": [
   {
    "number": 1,
@@ -306,6 +306,62 @@
      "cites": [
       "shechem_spells_your_name.shechem_spells_your_name"
      ]
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "id": "0009",
+   "file": "theorems/0009-the-72-72-pair-happens-only-at-the-sea.kab",
+   "sha256": "542d3db91e84caabed5fe2011d76b0eb07c0a90b5db3fc6adf511bb7d0a17acc",
+   "title": "The 72-72 pair happens only at the sea",
+   "passage": "the whole Torah",
+   "exegesis": {
+    "file": "theorems/0009-the-72-72-pair-happens-only-at-the-sea.md",
+    "sha256": "79f3aa50462fec5ef5b1e07a3f4a74b480e6a8a5457b9ea6c3456312ef6bdfed",
+    "checked": false
+   },
+   "imports": [],
+   "theorems": [
+    {
+     "name": "the_72_72_pair_happens_only_at_the_sea",
+     "statement": "(forall v in verses(torah(\"Exodus 14:19-21\")), length(v) = 72) and (forall i in 1..5852, length(verse(torah(\"Torah\"), i)) != 72 or length(verse(torah(\"Torah\"), i + 1)) != 72 or verse(torah(\"Torah\"), i) = torah(\"Exodus 14:19\") or verse(torah(\"Torah\"), i) = torah(\"Exodus 14:20\"))",
+     "statement_sha256": "ece71dc2f830e0e150b0f02689debda2f4cdb6127dd35a121d275e5a3c16351c",
+     "proof": "decide",
+     "proved": true,
+     "rests_on": [
+      {
+       "kind": "text",
+       "name": "Deuteronomy",
+       "value": "UXLC 2.6, build 27.7, sha256 1df453f1825502be29cada2136e97023e2ab4884839fbc8dfb5b2dd9eafa6f4c",
+       "stated": null
+      },
+      {
+       "kind": "text",
+       "name": "Exodus",
+       "value": "UXLC 2.6, build 27.7, sha256 e52706c38b5a2dd3ccc026e50b9284001797be91cbc1710ca930d48480b4a19d",
+       "stated": null
+      },
+      {
+       "kind": "text",
+       "name": "Genesis",
+       "value": "UXLC 2.6, build 27.7, sha256 52dce098712290059960dc43e0bc6aed54674b84ea2402e4d006b8e3409c1ef8",
+       "stated": null
+      },
+      {
+       "kind": "text",
+       "name": "Leviticus",
+       "value": "UXLC 2.6, build 27.7, sha256 9edda79b277980dae908cc06de66f148c441c28381963742e6b81cf5c5f8d1d5",
+       "stated": null
+      },
+      {
+       "kind": "text",
+       "name": "Numbers",
+       "value": "UXLC 2.6, build 27.7, sha256 14f38a04af53cca5f27c481ff8c4bdd38b1554eb11baa53789976a08e98352f8",
+       "stated": null
+      }
+     ],
+     "cites": []
     }
    ]
   }
