@@ -1,6 +1,6 @@
 # masorah: index
 
-6 entries, 6 theorems. Every theorem listed here was proved by the kernel of remez (kernel 3, remez 0.6.3). This page is written by the library's automated check; [MANIFEST.json](MANIFEST.json) holds the same in full and is what the signature covers.
+7 entries, 7 theorems. Every theorem listed here was proved by the kernel of remez (kernel 3, remez 0.6.3). This page is written by the library's automated check; [MANIFEST.json](MANIFEST.json) holds the same in full and is what the signature covers.
 
 ## 0001. Israel rearranged
 
@@ -49,3 +49,11 @@
 - `shechem_spells_your_name`: `permutation(שכם, שמך) and occurs(שמך, torah("Genesis 32:28"))`
 
 [theorem file](theorems/0006-shechem-spells-your-name.kab), [exegesis](theorems/0006-shechem-spells-your-name.md). To cite it: `import "masorah/0006-shechem-spells-your-name"`
+
+## 0007. 'He will see': the letter count of the 72 names
+
+*Genesis*
+
+- `he_will_see_the_letter_count_of_the_72_names`: `hechrachi(יראה) = 3 * 72 and length(shem_72(torah("Exodus 14:19-21"))) = 216 and word(shem_72(torah("Exodus 14:19-21")), 69) = ראה and occurs(יראה, torah("Genesis 22:8")) and occurs(יראה, torah("Genesis 22:14")) and (forall w in words(torah("Genesis 22:1-19")), hechrachi(w) != 216 or w = יראה)`
+
+[theorem file](theorems/0007-he-will-see-the-letter-count-of-the-72-names.kab), [exegesis](theorems/0007-he-will-see-the-letter-count-of-the-72-names.md). To cite it: `import "masorah/0007-he-will-see-the-letter-count-of-the-72-names"`

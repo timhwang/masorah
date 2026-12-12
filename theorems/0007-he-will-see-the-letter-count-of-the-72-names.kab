@@ -1,0 +1,7 @@
+-- Title: 'He will see': the letter count of the 72 names
+-- Passage: Genesis
+-- Proposed by an AI model; proved by the prover of remez.
+-- Together the 72 three-letter names of God hold 216 letters. The word יראה, '(God) will see' or 'will provide', adds up to 216, which is 3 × 72, and no other word in the story of the binding of Isaac has that value. Name 69 of the 72 is ראה, 'see', and its letters stand inside יראה.
+
+theorem he_will_see_the_letter_count_of_the_72_names : hechrachi(יראה) = 3 * 72 and length(shem_72(torah("Exodus 14:19-21"))) = 216 and word(shem_72(torah("Exodus 14:19-21")), 69) = ראה and occurs(יראה, torah("Genesis 22:8")) and occurs(יראה, torah("Genesis 22:14")) and (forall w in words(torah("Genesis 22:1-19")), hechrachi(w) != 216 or w = יראה)
+by split(decide, decide, decide, witness(4, decide), witness(7, decide), decide)

@@ -1,8 +1,8 @@
 {
  "library": "masorah",
  "format": 1,
- "commit": "aa014571a902240487fb7411144d9f2e903fd31a",
- "generated": "2026-12-12T05:20:56Z",
+ "commit": "62325e79242474ce1ff6f1ad0d5c8daf206a2466",
+ "generated": "2026-12-12T05:35:58Z",
  "checked_by": {
   "remez": "0.6.3",
   "kernel": "3"
@@ -42,8 +42,8 @@
    }
   ]
  },
- "entries": 6,
- "theorems": 6,
+ "entries": 7,
+ "theorems": 7,
  "contents": [
   {
    "number": 1,
@@ -217,6 +217,56 @@
        "name": "Genesis",
        "value": "UXLC 2.6, build 27.7, sha256 52dce098712290059960dc43e0bc6aed54674b84ea2402e4d006b8e3409c1ef8",
        "stated": null
+      }
+     ],
+     "cites": []
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "id": "0007",
+   "file": "theorems/0007-he-will-see-the-letter-count-of-the-72-names.kab",
+   "sha256": "66bb1b4add40355d4de4f7b42fdb29b748c80221e222a9eb83f8f066a8a4ec15",
+   "title": "'He will see': the letter count of the 72 names",
+   "passage": "Genesis",
+   "exegesis": {
+    "file": "theorems/0007-he-will-see-the-letter-count-of-the-72-names.md",
+    "sha256": "12f9c13c23c0095d154b3cf1fb9a0fc64a9856389a0bf96ab2e26cadc8c64c57",
+    "checked": false
+   },
+   "imports": [],
+   "theorems": [
+    {
+     "name": "he_will_see_the_letter_count_of_the_72_names",
+     "statement": "hechrachi(יראה) = 3 * 72 and length(shem_72(torah(\"Exodus 14:19-21\"))) = 216 and word(shem_72(torah(\"Exodus 14:19-21\")), 69) = ראה and occurs(יראה, torah(\"Genesis 22:8\")) and occurs(יראה, torah(\"Genesis 22:14\")) and (forall w in words(torah(\"Genesis 22:1-19\")), hechrachi(w) != 216 or w = יראה)",
+     "statement_sha256": "d967d07e3e6090c91a8b96e57742e521ec38540ed8ea9b48ce710516c798e6f8",
+     "proof": "split(decide, decide, decide, witness(4, decide), witness(7, decide), decide)",
+     "proved": true,
+     "rests_on": [
+      {
+       "kind": "text",
+       "name": "Exodus",
+       "value": "UXLC 2.6, build 27.7, sha256 e52706c38b5a2dd3ccc026e50b9284001797be91cbc1710ca930d48480b4a19d",
+       "stated": null
+      },
+      {
+       "kind": "text",
+       "name": "Genesis",
+       "value": "UXLC 2.6, build 27.7, sha256 52dce098712290059960dc43e0bc6aed54674b84ea2402e4d006b8e3409c1ef8",
+       "stated": null
+      },
+      {
+       "kind": "convention",
+       "name": "columns, direction of each line",
+       "value": "forward, backward, forward",
+       "stated": false
+      },
+      {
+       "kind": "convention",
+       "name": "final letters ך ם ן ף ץ",
+       "value": "counted as 20, 40, 50, 80, 90",
+       "stated": false
       }
      ],
      "cites": []
