@@ -1,0 +1,7 @@
+-- Title: Shechem spells 'your name'
+-- Passage: Genesis
+-- Proposed by an AI model; proved by the prover of remez.
+-- The letters of שכם (Shechem, the city Jacob reaches safely at the end of his journey) rearrange into שמך (your name), the word the stranger uses when he asks Jacob 'what is your name?' during the wrestling.
+
+theorem shechem_spells_your_name : permutation(שכם, שמך) and occurs(שמך, torah("Genesis 32:28"))
+by split(witness([1, 3, 2], decide), witness(4, decide))

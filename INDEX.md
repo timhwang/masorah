@@ -1,6 +1,6 @@
 # masorah: index
 
-5 entries, 5 theorems. Every theorem listed here was proved by the kernel of remez (kernel 3, remez 0.6.3). This page is written by the library's automated check; [MANIFEST.json](MANIFEST.json) holds the same in full and is what the signature covers.
+6 entries, 6 theorems. Every theorem listed here was proved by the kernel of remez (kernel 3, remez 0.6.3). This page is written by the library's automated check; [MANIFEST.json](MANIFEST.json) holds the same in full and is what the signature covers.
 
 ## 0001. Israel rearranged
 
@@ -41,3 +41,11 @@
 - `god_s_name_across_the_seam_of_the_sabbath`: `initials("יום הששי ויכלו השמים") = יהוה`
 
 [theorem file](theorems/0005-god-s-name-across-the-seam-of-the-sabbath.kab), [exegesis](theorems/0005-god-s-name-across-the-seam-of-the-sabbath.md). To cite it: `import "masorah/0005-god-s-name-across-the-seam-of-the-sabbath"`
+
+## 0006. Shechem spells 'your name'
+
+*Genesis*
+
+- `shechem_spells_your_name`: `permutation(שכם, שמך) and occurs(שמך, torah("Genesis 32:28"))`
+
+[theorem file](theorems/0006-shechem-spells-your-name.kab), [exegesis](theorems/0006-shechem-spells-your-name.md). To cite it: `import "masorah/0006-shechem-spells-your-name"`
