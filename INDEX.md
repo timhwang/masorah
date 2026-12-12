@@ -1,6 +1,6 @@
 # masorah: index
 
-7 entries, 7 theorems. Every theorem listed here was proved by the kernel of remez (kernel 3, remez 0.6.3). This page is written by the library's automated check; [MANIFEST.json](MANIFEST.json) holds the same in full and is what the signature covers.
+8 entries, 8 theorems. Every theorem listed here was proved by the kernel of remez (kernel 3, remez 0.6.3). This page is written by the library's automated check; [MANIFEST.json](MANIFEST.json) holds the same in full and is what the signature covers.
 
 ## 0001. Israel rearranged
 
@@ -57,3 +57,11 @@
 - `he_will_see_the_letter_count_of_the_72_names`: `hechrachi(יראה) = 3 * 72 and length(shem_72(torah("Exodus 14:19-21"))) = 216 and word(shem_72(torah("Exodus 14:19-21")), 69) = ראה and occurs(יראה, torah("Genesis 22:8")) and occurs(יראה, torah("Genesis 22:14")) and (forall w in words(torah("Genesis 22:1-19")), hechrachi(w) != 216 or w = יראה)`
 
 [theorem file](theorems/0007-he-will-see-the-letter-count-of-the-72-names.kab), [exegesis](theorems/0007-he-will-see-the-letter-count-of-the-72-names.md). To cite it: `import "masorah/0007-he-will-see-the-letter-count-of-the-72-names"`
+
+## 0008. 'Your name' three times on each side, with Shechem between
+
+*Genesis*
+
+- `your_name_three_times_on_each_side_with_shechem_between`: `permutation(שכם, שמך) and occurs(שמך, torah("Genesis 32:28")) and occurs(שמך, torah("Genesis 32:29")) and occurs(שמך, torah("Genesis 32:30")) and word(torah("Genesis 35:10"), 4) = שמך and word(torah("Genesis 35:10"), 8) = שמך and word(torah("Genesis 35:10"), 15) = שמך and (forall w in words(torah("Genesis 32:31-35:9")), w != שמך) and (forall w in words(torah("Genesis 32:23-33:17")), w != שכם) and (forall w in words(torah("Genesis 35:5-35:15")), w != שכם) and word(torah("Genesis 33:18"), 5) = שכם and word(torah("Genesis 35:4"), 21) = שכם`
+
+[theorem file](theorems/0008-your-name-three-times-on-each-side-with-shechem-between.kab), [exegesis](theorems/0008-your-name-three-times-on-each-side-with-shechem-between.md). To cite it: `import "masorah/0008-your-name-three-times-on-each-side-with-shechem-between"`
