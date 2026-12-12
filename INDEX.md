@@ -1,6 +1,6 @@
 # masorah: index
 
-8 entries, 8 theorems. Every theorem listed here was proved by the kernel of remez (kernel 3, remez 0.6.3). This page is written by the library's automated check; [MANIFEST.json](MANIFEST.json) holds the same in full and is what the signature covers.
+8 entries, 8 theorems. Every theorem listed here was proved by the kernel of remez (kernel 3, remez 0.6.4). This page is written by the library's automated check; [MANIFEST.json](MANIFEST.json) holds the same in full and is what the signature covers.
 
 ## 0001. Israel rearranged
 
